@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nasha Mukt Saathi</title>
+<style>
+:root{--bg:#f5f7f4;--card:#fff;--tx:#1d2a24;--mut:#66746c;--pri:#1f7a5a;--pri2:#e3f3ec;--bd:#dde5df;--warn:#c0392b;--gold:#b8860b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121815;--card:#1b2420;--tx:#e8efea;--mut:#9aa8a0;--pri:#3fb589;--pri2:#1f3a2f;--bd:#2c3a33;--warn:#ff7b6b;--gold:#e0b44a}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto}
+header{background:var(--pri);color:#fff;padding:14px 16px}header h1{margin:0;font-size:18px}header small{opacity:.9}
+.sos{background:var(--warn);color:#fff;font-size:13px;padding:8px 16px;display:flex;justify-content:space-between;align-items:center}
+.sos a{color:#fff;font-weight:700}
+main{padding:14px}.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 8px}p{margin:6px 0;line-height:1.45}.mut{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--pri2);border-radius:12px;padding:12px;text-align:center}
+.stat b{font-size:28px;color:var(--pri);display:block}
+button,.btn{font:inherit;background:var(--pri);color:#fff;border:0;border-radius:10px;padding:11px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button.alt{background:var(--pri2);color:var(--pri)}button:disabled{opacity:.45}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{background:none;color:var(--mut);flex:1;border-radius:0;padding:10px 2px;font-size:11px}nav button span{display:block;font-size:20px}nav button.on{color:var(--pri);font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px}.bars div{flex:1;background:var(--pri);border-radius:5px 5px 0 0;min-height:4px}.bars div.bad{background:var(--warn)}
+.lbl{display:flex;gap:6px;font-size:10px;color:var(--mut)}.lbl span{flex:1;text-align:center}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--bd);margin:7px 0}
+.opt.sel{border-color:var(--pri);background:var(--pri2)}
+.bar{height:8px;background:var(--bd);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+.cert{border:3px double var(--gold);border-radius:12px;padding:18px;text-align:center;background:var(--card)}
+.cert h3{color:var(--gold);margin:4px 0;font-size:20px}.cert .nm{font-size:22px;font-weight:700;margin:10px 0;border-bottom:1px solid var(--bd);display:inline-block;padding:0 14px}
+.lock{opacity:.6;display:flex;justify-content:space-between;align-items:center}
+input[type=text],select{font:inherit;width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)}
+.tag{background:var(--pri2);color:var(--pri);border-radius:20px;padding:2px 9px;font-size:12px}
+.hide{display:none}.sosb{width:100%;background:var(--warn);color:#fff;font-size:17px;font-weight:700;padding:16px;margin-bottom:12px;border-radius:14px}.circ{width:140px;height:140px;border-radius:50%;background:var(--pri2);border:4px solid var(--pri);margin:18px auto}.circ.run{animation:br 10s ease-in-out infinite}@keyframes br{0%{transform:scale(.6)}40%{transform:scale(1.05)}100%{transform:scale(.6)}}#tm{font-size:40px;margin:6px 0}textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)}.sl{border-radius:18px;color:#fff;padding:24px 20px;min-height:340px;display:flex;flex-direction:column;justify-content:center;touch-action:pan-y}.sl .ic{font-size:54px}.sl h2{font-size:22px;margin:10px 0}.sl ul{padding-left:20px;margin:6px 0}.sl li{margin:8px 0;line-height:1.4;font-size:16px}.dots{display:flex;justify-content:center;gap:6px;margin:12px 0}.dots i{width:8px;height:8px;border-radius:50%;background:var(--bd)}.dots i.on{background:var(--pri);width:20px;border-radius:5px}
+</style></head><body>
+<div class="sos"><span id="sosT"></span><span><a href="tel:14446">14446</a> · <a href="tel:14416">14416</a></span></div>
+<header style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><h1 id="hT"></h1><small id="hS"></small></div><button id="lg" onclick="tgl()" style="background:#fff;color:var(--pri);padding:8px 12px;font-weight:700;flex:none"></button></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+var S={name:"",start:null,log:{},done:{},tab:"home",qz:null,lang:"en",why:"",spend:0,contact:"",cphone:"",wins:0,trig:{}};
+function h(e,x){return S.lang=="hi"?x:e}
+function load(){try{var x=localStorage.getItem("nms");if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}}
+function save(){try{localStorage.setItem("nms",JSON.stringify(S))}catch(e){}}
+function tgl(){S.lang=S.lang=="hi"?"en":"hi";save();render()}
+function today(){return dayKey(0)}
+function dayKey(n){var d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+var LV=[
+{t:"Awareness",th:"जागरूकता",icon:"🧠",q:[
+["Addiction is best described as…","नशे की लत को सबसे सही कैसे कहा जाएगा?",["A lack of willpower","A treatable health condition","A punishment"],["इच्छाशक्ति की कमी","इलाज योग्य स्वास्थ्य समस्या","एक सज़ा"],1],
+["Which is a common withdrawal sign?","नशा छोड़ने पर आम लक्षण कौन सा है?",["Anxiety, sweating, cravings","Better sleep","Higher energy"],["बेचैनी, पसीना, तलब","बेहतर नींद","ज़्यादा ऊर्जा"],0],
+["Who can help you recover?","ठीक होने में कौन मदद कर सकता है?",["Doctors, counsellors and family","No one","Only strangers online"],["डॉक्टर, काउंसलर और परिवार","कोई नहीं","सिर्फ़ ऑनलाइन अजनबी"],0],
+["Does a relapse mean failure?","क्या दोबारा नशा करना हार है?",["Yes, give up","No, it is part of learning; restart","Hide it from everyone"],["हाँ, हार मान लो","नहीं, यह सीखने का हिस्सा है; फिर शुरू करें","सबसे छुपाओ"],1],
+["Best first step when a craving hits?","तलब लगे तो सबसे अच्छा पहला कदम?",["Pause, call a trusted person","Stay alone","Use just once"],["रुकें, किसी भरोसेमंद को फ़ोन करें","अकेले रहें","बस एक बार ले लें"],0]]},
+{t:"Commitment",th:"संकल्प",icon:"🤝",q:[
+["What is a trigger?","'ट्रिगर' क्या है?",["A person/place/feeling that raises cravings","A medicine","A reward"],["वह व्यक्ति/जगह/भावना जो तलब बढ़ाए","एक दवा","एक इनाम"],0],
+["Which habit protects recovery?","कौन सी आदत रिकवरी बचाती है?",["Regular sleep, food and exercise","Skipping meals","Meeting old using friends"],["समय पर नींद, खाना और कसरत","खाना छोड़ना","नशा करने वाले पुराने दोस्तों से मिलना"],0],
+["Who should know your goal?","आपका लक्ष्य किसे पता होना चाहिए?",["A supportive family member or friend","Nobody","Only dealers"],["साथ देने वाला परिवारजन या दोस्त","किसी को नहीं","सिर्फ़ नशा बेचने वाले"],0],
+["Withdrawal from some drugs can be risky. You should…","कुछ नशों को छोड़ना जोखिम भरा हो सकता है। आपको…",["Quit suddenly alone","Seek medical supervision","Ignore symptoms"],["अकेले अचानक छोड़ना चाहिए","डॉक्टर की निगरानी लेनी चाहिए","लक्षण अनदेखा करना चाहिए"],1],
+["A good daily goal is…","अच्छा रोज़ का लक्ष्य है…",["One day at a time","Perfection forever","No goal"],["एक बार में एक दिन","हमेशा के लिए परफेक्ट","कोई लक्ष्य नहीं"],0]]},
+{t:"Resilience",th:"मज़बूती",icon:"💪",q:[
+["Stress arrives. Healthy response?","तनाव आए तो सही तरीका?",["Walk, breathe, talk to someone","Use substance","Isolate"],["टहलें, गहरी साँस लें, किसी से बात करें","नशा करें","अकेले हो जाएँ"],0],
+["Old friends offer a drug. You…","पुराने दोस्त नशा ऑफ़र करें तो आप…",["Say no and leave","Try a little","Stay and watch"],["मना करके चले जाएँ","थोड़ा ले लें","वहीं बैठकर देखें"],0],
+["Boredom is a trigger. Plan?","ऊबना भी ट्रिगर है। क्या करें?",["Fill time with sport, work or learning","Do nothing","Go to old spots"],["खेल, काम या सीखने में समय लगाएँ","कुछ न करें","पुरानी जगहों पर जाएँ"],0],
+["Support groups like NA/AA…","NA/AA जैसे सपोर्ट ग्रुप…",["Share experiences and encouragement","Are useless","Judge people"],["अनुभव और हौसला बाँटते हैं","बेकार हैं","लोगों को जज करते हैं"],0],
+["After 30 clean days you should…","30 दिन नशा-मुक्त होने पर आपको…",["Celebrate and keep the routine","Stop all support","Test yourself"],["जश्न मनाकर दिनचर्या जारी रखनी चाहिए","सारी मदद बंद कर देनी चाहिए","खुद को आज़माना चाहिए"],0]]}];
+var CEN=[
+{n:"AIIMS National Drug Dependence Treatment Centre",nh:"एम्स राष्ट्रीय नशा निर्भरता उपचार केंद्र",c:"Ghaziabad, UP",ch:"गाज़ियाबाद, उ.प्र.",d:"≈ 45 km",p:"14446",t:"Govt · Hospital",th:"सरकारी · अस्पताल"},
+{n:"LLRM Medical College – Psychiatry (De-addiction)",nh:"एलएलआरएम मेडिकल कॉलेज – मनोरोग (नशा मुक्ति)",c:"Meerut, UP",ch:"मेरठ, उ.प्र.",d:"≈ 3 km",p:"14416",t:"Govt · Hospital",th:"सरकारी · अस्पताल"},
+{n:"District Hospital – Nasha Mukti Kendra",nh:"जिला अस्पताल – नशा मुक्ति केंद्र",c:"Meerut, UP",ch:"मेरठ, उ.प्र.",d:"≈ 4 km",p:"14446",t:"Govt · OPD",th:"सरकारी · ओपीडी"},
+{n:"Tele-MANAS Mental Health Helpline",nh:"टेली-मानस मानसिक स्वास्थ्य हेल्पलाइन",c:"24x7, free",ch:"24x7, मुफ़्त",d:"Phone",p:"14416",t:"Helpline",th:"हेल्पलाइन"},
+{n:"Nasha Mukt Bharat Abhiyaan Helpline",nh:"नशा मुक्त भारत अभियान हेल्पलाइन",c:"24x7, free",ch:"24x7, मुफ़्त",d:"Phone",p:"14446",t:"Helpline",th:"हेल्पलाइन"}];
+function streak(){var n=0,i=0;if(!S.log[dayKey(0)])i=1;for(;i<400;i++){var e=S.log[dayKey(i)];if(e&&e.clean)n++;else break}return n}
+function cleanDays(){var n=0;for(var k in S.log)if(S.log[k].clean)n++;return n}
+function lastCrav(a,b){var s=0,c=0;for(var i=a;i<b;i++){var e=S.log[dayKey(i)];if(e){s+=e.cr;c++}}return c?s/c:null}
+function certs(){var a=LV.map(function(l,i){return{t:h(l.t+" Certificate",l.th+" प्रमाणपत्र"),why:h("Pass the "+l.t+" quiz (80%+)",l.th+" क्विज़ में 80%+ लाएँ"),ok:!!S.done[i],icon:l.icon}});
+a.push({t:h("7-Day Clean Certificate","7 दिन नशा-मुक्त प्रमाणपत्र"),why:h("Log a 7-day clean streak","लगातार 7 दिन नशा-मुक्त दर्ज करें"),ok:streak()>=7,icon:"🏅"});return a}
+function go(t){clearInterval(TM);S.tab=t;S.qz=null;render()}
+function render(){
+var A=document.getElementById("app");
+document.getElementById("sosT").textContent=h("Need help now? Free helplines","अभी मदद चाहिए? मुफ़्त हेल्पलाइन");
+document.getElementById("hT").textContent="🌱 "+h("Nasha Mukt Saathi","नशा मुक्त साथी");
+document.getElementById("hS").textContent=h("Your private, offline recovery companion","आपका निजी, ऑफ़लाइन रिकवरी साथी");
+document.getElementById("lg").textContent=S.lang=="hi"?"English":"हिंदी";
+document.documentElement.lang=S.lang;
+document.getElementById("nav").innerHTML=[["home","🏠",h("Home","होम")],["learn","📖",h("Learn","सीखें")],["quiz","❓",h("Q&A","प्रश्न")],["cert","🎓",h("Certificates","प्रमाणपत्र")],["rehab","🏥",h("Rehab","पुनर्वास")]].map(function(x){return '<button class="'+(S.tab==x[0]?"on":"")+'" onclick="go(\''+x[0]+'\')"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join("");
+if(!S.name){var subs=[["Tobacco","तंबाकू"],["Alcohol","शराब"],["Cannabis","भांग/गांजा"],["Opioids","अफ़ीम/ओपिओइड"],["Other","अन्य"]];
+A.innerHTML='<div class="card"><h2>'+h("Welcome 👋","स्वागत है 👋")+'</h2><p class="mut">'+h("Everything stays on your phone. No account, no internet needed.","सब कुछ आपके फ़ोन में ही रहता है। अकाउंट या इंटरनेट की ज़रूरत नहीं।")+'</p><p>'+h("Your name","आपका नाम")+'</p><input type="text" id="nm" placeholder="'+h("Enter your name","अपना नाम लिखें")+'"><p>'+h("Substance you want to quit","जो नशा छोड़ना चाहते हैं")+'</p><select id="sub">'+subs.map(function(x){return '<option value="'+x[0]+'">'+h(x[0],x[1])+'</option>'}).join("")+'</select><p></p><button onclick="start()">'+h("Start my journey","मेरी यात्रा शुरू करें")+'</button></div>';return}
+if(S.tab=="home")home(A);else if(S.tab=="sos")sos(A);else if(S.tab=="plan")planp(A);else if(S.tab=="learn")learn(A);else if(S.tab=="quiz")quiz(A);else if(S.tab=="cert")cert(A);else rehab(A)}
+function start(){var n=document.getElementById("nm").value.trim();if(!n)return;S.name=n;S.sub=document.getElementById("sub").value;S.start=today();save();render()}
+function subName(){var m={Tobacco:"तंबाकू",Alcohol:"शराब",Cannabis:"भांग/गांजा",Opioids:"अफ़ीम/ओपिओइड",Other:"अन्य"};return h(S.sub,m[S.sub]||S.sub)}
+function home(A){var t=today(),e=S.log[t],st=streak(),cd=cleanDays();
+var cur=lastCrav(0,3),prev=lastCrav(3,6),msg=h("Log a few days to see your trend.","ट्रेंड देखने के लिए कुछ दिन दर्ज करें।");
+if(cur!==null&&prev!==null)msg=cur<prev?h("📉 Cravings are going down. Great progress!","📉 तलब कम हो रही है। बहुत बढ़िया!"):cur>prev?h("📈 Cravings rose lately. Consider calling a helpline or counsellor.","📈 हाल में तलब बढ़ी है। हेल्पलाइन या काउंसलर से बात करें।"):h("➡️ Cravings steady. Keep going.","➡️ तलब स्थिर है। लगे रहिए।");
+var bars="",lb="";for(var i=6;i>=0;i--){var x=S.log[dayKey(i)],ht=x?(x.clean?(10+(5-x.cr)*16):12):4;bars+='<div class="'+(x&&!x.clean?"bad":"")+'" style="height:'+ht+'%"></div>';lb+='<span>'+dayKey(i).slice(8)+'</span>'}
+var lv=Object.keys(S.done).length;
+A.innerHTML='<button class="sosb" onclick="go(\'sos\')">🆘 '+h("I have a craving right now","अभी मुझे तलब लग रही है")+'</button><div class="card"><h2>'+h("Hello, ","नमस्ते, ")+S.name+' 🌿</h2><p class="mut">'+h("Goal: quit ","लक्ष्य: छोड़ना – ")+subName()+'</p><div class="grid"><div class="stat"><b>'+st+'</b>'+h("day streak","दिन लगातार")+'</div><div class="stat"><b>'+cd+'</b>'+h("total clean days","कुल नशा-मुक्त दिन")+'</div></div></div>'+
+planCard()+'<div class="card"><h2>'+h("Today's check-in","आज का चेक-इन")+'</h2>'+(e?'<p>✅ '+h("Logged: ","दर्ज: ")+(e.clean?h("Stayed clean","नशा-मुक्त रहे"):h("Slipped","फिसल गए"))+h(", craving ",", तलब ")+e.cr+'/5</p><button class="alt" onclick="delete S.log[today()];save();render()">'+h("Edit","बदलें")+'</button>':'<p>'+h("Did you stay away today?","क्या आज आपने नशे से दूरी रखी?")+'</p><p class="mut">'+h("Craving level (0 none – 5 severe)","तलब का स्तर (0 बिल्कुल नहीं – 5 बहुत ज़्यादा)")+'</p><div class="row">'+[0,1,2,3,4,5].map(function(n){return '<button class="alt" onclick="pickC('+n+')" id="c'+n+'">'+n+'</button>'}).join("")+'</div><p class="mut">'+h("What triggered it? (optional)","तलब किस वजह से? (वैकल्पिक)")+'</p><select id="trg"><option value="">—</option>'+TR.map(function(x){return '<option value="'+x[0]+'">'+h(x[0],x[1])+'</option>'}).join("")+'</select><p></p><div class="row"><button onclick="chk(1)">✅ '+h("Stayed clean","नशा-मुक्त रहा")+'</button><button class="alt" onclick="chk(0)">'+h("I slipped","मैं फिसल गया")+'</button></div>')+'</div>'+
+'<div class="card"><h2>'+h("Last 7 days","पिछले 7 दिन")+'</h2><div class="bars">'+bars+'</div><div class="lbl">'+lb+'</div><p>'+msg+'</p><p class="mut">'+h("Taller green bar = clean day with low craving. Red = slip.","ऊँची हरी पट्टी = कम तलब वाला नशा-मुक्त दिन। लाल = फिसलन।")+'</p></div>'+
+'<div class="card"><h2>'+h("Learning progress","सीखने की प्रगति")+'</h2><div class="bar"><i style="width:'+lv/3*100+'%"></i></div><p class="mut">'+h(lv+" of 3 levels completed","3 में से "+lv+" स्तर पूरे")+'</p><button class="alt" onclick="go(\'quiz\')">'+h("Continue Q&A","प्रश्न जारी रखें")+'</button></div>'+
+(e&&!e.clean?'<div class="card"><p><b>'+h("A slip is not the end.","फिसलना अंत नहीं है।")+'</b> '+h("Restart today. Talk to someone you trust or call 14446.","आज से फिर शुरू करें। किसी भरोसेमंद से बात करें या 14446 पर कॉल करें।")+'</p><button onclick="go(\'rehab\')">'+h("Find help","मदद खोजें")+'</button></div>':'')}
+var CR=0;function pickC(n){CR=n;for(var i=0;i<6;i++)document.getElementById("c"+i).style.outline=i==n?"2px solid var(--pri)":"none"}
+function chk(c){var el=document.getElementById("trg"),tg=el?el.value:"";S.log[today()]={clean:c,cr:CR,tg:tg};if(tg)S.trig[tg]=(S.trig[tg]||0)+1;save();CR=0;render()}
+function quiz(A){
+if(S.qz){var q=S.qz,L=LV[q.l];if(q.i>=L.q.length){var pct=Math.round(q.s/L.q.length*100),ok=pct>=80;if(ok)S.done[q.l]=1;save();
+A.innerHTML='<div class="card" style="text-align:center"><h2>'+(ok?h("🎉 Level unlocked!","🎉 स्तर पूरा हुआ!"):h("Almost there","बस थोड़ा और"))+'</h2><p>'+h("Score: ","स्कोर: ")+pct+'%</p><p class="mut">'+(ok?h("Your certificate is ready.","आपका प्रमाणपत्र तैयार है।"):h("You need 80%. Review and try again.","80% चाहिए। दोबारा कोशिश करें।"))+'</p><div class="row"><button onclick="'+(ok?"go('cert')":"S.qz={l:"+q.l+",i:0,s:0};render()")+'">'+(ok?h("View certificate","प्रमाणपत्र देखें"):h("Retry","फिर कोशिश करें"))+'</button><button class="alt" onclick="go(\'quiz\')">'+h("Back","वापस")+'</button></div></div>';return}
+var Q=L.q[q.i],os=h(Q[2],Q[3]);A.innerHTML='<div class="card"><p class="mut">'+h(L.t,L.th)+' · '+h("Question ","प्रश्न ")+(q.i+1)+'/'+L.q.length+'</p><div class="bar"><i style="width:'+q.i/L.q.length*100+'%"></i></div><h2 style="margin-top:12px">'+h(Q[0],Q[1])+'</h2>'+os.map(function(o,j){return '<button class="opt" onclick="ans('+j+')">'+o+'</button>'}).join("")+'</div>';return}
+A.innerHTML='<div class="card"><h2>'+h("Q&A Levels","प्रश्न स्तर")+'</h2><p class="mut">'+h("Answer 5 questions per level. Score 80% to unlock a certificate. Levels open in order.","हर स्तर में 5 प्रश्न। प्रमाणपत्र के लिए 80% लाएँ। स्तर क्रम से खुलते हैं।")+'</p></div>'+LV.map(function(l,i){var open=i==0||S.done[i-1];return '<div class="card lock" style="opacity:'+(open?1:.55)+'"><div><b>'+l.icon+' '+h("Level ","स्तर ")+(i+1)+': '+h(l.t,l.th)+'</b><br><span class="mut">'+(S.done[i]?h("✅ Completed","✅ पूरा"):open?h("Ready","तैयार"):h("🔒 Locked","🔒 बंद"))+'</span></div>'+(open?'<button onclick="S.qz={l:'+i+',i:0,s:0};render()">'+(S.done[i]?h("Retake","दोबारा"):h("Start","शुरू करें"))+'</button>':'')+'</div>'}).join("")}
+function ans(j){var q=S.qz;if(LV[q.l].q[q.i][4]==j)q.s++;q.i++;render()}
+function cert(A){var cs=certs();A.innerHTML='<div class="card"><h2>'+h("My Certificates","मेरे प्रमाणपत्र")+'</h2><p class="mut">'+h("Unlocked by your answers and your clean-day tracking.","आपके उत्तरों और नशा-मुक्त दिनों के ट्रैकिंग से खुलते हैं।")+'</p></div>'+cs.map(function(c){return c.ok?'<div class="cert"><div style="font-size:36px">'+c.icon+'</div><p class="mut">'+h("NASHA MUKT SAATHI · NASHA MUKT INDIA","नशा मुक्त साथी · नशा मुक्त भारत")+'</p><h3>'+c.t+'</h3><p>'+h("Proudly awarded to","गर्व से प्रदान किया गया")+'</p><div class="nm">'+S.name+'</div><p class="mut">'+h("for dedication to a drug-free life","नशा-मुक्त जीवन के प्रति समर्पण के लिए")+'<br>'+today()+'</p></div><p></p>':'<div class="card lock"><div><b>🔒 '+c.t+'</b><br><span class="mut">'+c.why+'</span></div></div>'}).join("")}
+function rehab(A){A.innerHTML='<div class="card"><h2>'+h("Rehab & Support","पुनर्वास और सहायता")+'</h2><p class="mut">'+h("Tap Call to connect. Centres work offline from saved list. Demo data: verify numbers before real use.","कॉल दबाकर जुड़ें। सूची ऑफ़लाइन भी दिखती है। डेमो डेटा: असली उपयोग से पहले नंबर जाँच लें।")+'</p></div>'+CEN.map(function(c){return '<div class="card"><b>'+h(c.n,c.nh)+'</b><p class="mut">'+h(c.c,c.ch)+' · '+c.d+'</p><p><span class="tag">'+h(c.t,c.th)+'</span></p><div class="row"><a class="btn" href="tel:'+c.p+'">📞 '+h("Call ","कॉल ")+c.p+'</a><a class="btn" style="background:var(--pri2);color:var(--pri)" href="https://www.google.com/maps/search/'+encodeURIComponent(c.n+" "+c.c)+'" target="_blank" rel="noopener">📍 '+h("Map","नक्शा")+'</a></div></div>'}).join("")+'<div class="card"><p class="mut">'+h("If you are in danger or having thoughts of self-harm, call 112 immediately.","अगर आप खतरे में हैं या खुद को नुकसान पहुँचाने के विचार आ रहे हैं, तुरंत 112 पर कॉल करें।")+'</p></div>'}
+var SL=0,TX=0;
+var SLD=[
+{i:"🧠",c:"#6a4c9c",t:["Why drugs are so hard to quit","नशा छोड़ना इतना मुश्किल क्यों है"],b:[["Drugs hijack the brain's reward system","Over time the brain needs more to feel normal","It is a health condition, not weakness"],["नशा दिमाग़ के इनाम-तंत्र पर कब्ज़ा कर लेता है","समय के साथ दिमाग़ को सामान्य महसूस करने के लिए और चाहिए","यह स्वास्थ्य समस्या है, कमज़ोरी नहीं"]]},
+{i:"❤️",c:"#b5483a",t:["What drugs do to your body","नशा शरीर के साथ क्या करता है"],b:[["Damages heart, liver, lungs and stomach","Weakens immunity, so you fall sick often","Risk of accidents, infections and overdose"],["दिल, जिगर, फेफड़े और पेट को नुकसान","रोग-प्रतिरोधक क्षमता घटती है, बार-बार बीमारी","दुर्घटना, संक्रमण और ओवरडोज़ का ख़तरा"]]},
+{i:"💭",c:"#2f6fa8",t:["What drugs do to your mind","नशा मन के साथ क्या करता है"],b:[["Anxiety, depression and mood swings","Poor memory and focus","Feeling guilty, alone and out of control"],["चिंता, उदासी और मूड का बार-बार बदलना","याददाश्त और ध्यान कमज़ोर","दोषी, अकेला और बेकाबू महसूस करना"]]},
+{i:"🏠",c:"#a8742a",t:["What it costs family and life","परिवार और जीवन को क्या क़ीमत चुकानी पड़ती है"],b:[["Money is wasted, debts grow","Trust breaks in the family","Studies, job and respect are lost; legal trouble"],["पैसा बर्बाद, क़र्ज़ बढ़ता है","परिवार में भरोसा टूटता है","पढ़ाई, नौकरी और इज़्ज़त जाती है; क़ानूनी परेशानी"]]},
+{i:"🌅",c:"#1f7a5a",t:["Benefits of quitting","नशा छोड़ने के फ़ायदे"],b:[["Better sleep, energy and appetite","Clearer thinking and a calmer mood","Savings in your pocket every day","Family trust slowly returns"],["बेहतर नींद, ऊर्जा और भूख","साफ़ सोच और शांत मन","हर दिन जेब में बचत","परिवार का भरोसा धीरे-धीरे लौटता है"]]},
+{i:"📈",c:"#2a8a8a",t:["What recovery looks like","रिकवरी कैसी दिखती है"],b:[["First days: cravings and discomfort are strongest","Weeks: sleep and mood begin to improve","Months: health, work and relationships rebuild","Everyone is different. Seek medical advice."],["शुरुआती दिन: तलब और बेचैनी सबसे ज़्यादा","हफ़्ते: नींद और मूड सुधरने लगते हैं","महीने: सेहत, काम और रिश्ते फिर बनते हैं","हर व्यक्ति अलग है। डॉक्टर की सलाह लें।"]]},
+{i:"🛡️",c:"#4a6a2a",t:["How to stay drug-free","नशा-मुक्त कैसे रहें"],b:[["Know your triggers and avoid them","Keep a daily routine: sleep, food, exercise","Stay away from old using friends","Tell someone you trust. Take one day at a time"],["अपने ट्रिगर पहचानें और उनसे बचें","रोज़ की दिनचर्या: नींद, खाना, कसरत","नशा करने वाले पुराने दोस्तों से दूर रहें","किसी भरोसेमंद को बताएँ। एक दिन में एक कदम"]]},
+{i:"🤝",c:"#1f7a5a",t:["You are not alone","आप अकेले नहीं हैं"],b:[["Free helplines, 24x7: 14446 and 14416","Doctors and counsellors treat addiction","A slip is not the end. Restart today"],["मुफ़्त हेल्पलाइन, 24x7: 14446 और 14416","डॉक्टर और काउंसलर नशे का इलाज करते हैं","फिसलना अंत नहीं है। आज से फिर शुरू करें"]]}];
+function sw(e){var d=e.changedTouches[0].clientX-TX;if(Math.abs(d)>50)mv(d<0?1:-1)}
+function mv(n){SL=Math.max(0,Math.min(SLD.length-1,SL+n));render()}
+function learn(A){var s=SLD[SL],l=S.lang=="hi"?1:0,last=SL==SLD.length-1;
+A.innerHTML='<div class="sl" style="background:linear-gradient(150deg,'+s.c+',#1d2a24)" ontouchstart="TX=event.touches[0].clientX" ontouchend="sw(event)"><div class="ic">'+s.i+'</div><h2>'+s.t[l]+'</h2><ul>'+s.b[l].map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul></div><div class="dots">'+SLD.map(function(x,i){return '<i class="'+(i==SL?"on":"")+'"></i>'}).join("")+'</div><div class="row"><button class="alt" onclick="mv(-1)" '+(SL==0?"disabled":"")+'>◀ '+h("Back","पीछे")+'</button>'+(last?'<button onclick="go(\'rehab\')">'+h("Get help","मदद लें")+'</button>':'<button onclick="mv(1)">'+h("Next","आगे")+' ▶</button>')+'</div><p class="mut" style="text-align:center">'+(SL+1)+' / '+SLD.length+' · '+h("Swipe or tap","स्वाइप करें या दबाएँ")+'</p>'}
+var TR=[["Stress","तनाव"],["Boredom","ऊब"],["Friends","दोस्त"],["Alone","अकेलापन"],["Anger/Sad","गुस्सा/उदासी"],["Other","अन्य"]];
+var TM=0,TL=600;
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function planCard(){var m=cleanDays()*(+S.spend||0),tk="",mx=0;for(var k in S.trig)if(S.trig[k]>mx){mx=S.trig[k];tk=k}
+var tn=tk;TR.forEach(function(x){if(x[0]==tk)tn=h(x[0],x[1])});
+return '<div class="card"><h2>💡 '+h("My plan","मेरी योजना")+'</h2><div class="grid"><div class="stat"><b>₹'+m+'</b>'+h("money saved","बचाए पैसे")+'</div><div class="stat"><b>'+S.wins+'</b>'+h("cravings beaten","हराई गई तलब")+'</div></div>'+(S.why?'<p>❤️ <b>'+h("My reason: ","मेरी वजह: ")+'</b>'+esc(S.why)+'</p>':'')+(tk?'<p class="mut">'+h("Your top trigger: ","आपका मुख्य ट्रिगर: ")+tn+'</p>':'')+'<button class="alt" onclick="go(\'plan\')">'+h("Edit my plan","योजना बदलें")+'</button></div>'}
+function planp(A){A.innerHTML='<div class="card"><h2>'+h("My recovery plan","मेरी रिकवरी योजना")+'</h2><p>'+h("Why do I want to quit? (family, health, money…)","मैं नशा क्यों छोड़ना चाहता हूँ? (परिवार, सेहत, पैसा…)")+'</p><textarea id="pw" rows="3">'+esc(S.why)+'</textarea><p>'+h("Money I spent per day on it (₹)","रोज़ इस पर खर्च होने वाले पैसे (₹)")+'</p><input type="text" id="ps" inputmode="numeric" value="'+(S.spend||"")+'"><p>'+h("Trusted person (name)","भरोसेमंद व्यक्ति (नाम)")+'</p><input type="text" id="pc" value="'+esc(S.contact)+'"><p>'+h("Their phone number","उनका फ़ोन नंबर")+'</p><input type="text" id="pp" inputmode="tel" value="'+esc(S.cphone)+'"><p></p><div class="row"><button onclick="savePlan()">'+h("Save","सहेजें")+'</button><button class="alt" onclick="go(\'home\')">'+h("Back","वापस")+'</button></div></div>'}
+function savePlan(){S.why=document.getElementById("pw").value.trim();S.spend=+document.getElementById("ps").value.replace(/\D/g,"")||0;S.contact=document.getElementById("pc").value.trim();S.cphone=document.getElementById("pp").value.replace(/[^\d+]/g,"");save();go("home")}
+function sos(A){clearInterval(TM);TL=600;var ph=S.cphone||"14446",nm=S.contact||h("Free helpline","मुफ़्त हेल्पलाइन");
+A.innerHTML='<div class="card" style="text-align:center"><h2>'+h("Craving? It will pass.","तलब आई है? यह गुज़र जाएगी।")+'</h2><p class="mut">'+h("Cravings usually rise and fade within 10 to 20 minutes. Do not fight it. Breathe and watch it pass.","तलब आमतौर पर 10–20 मिनट में बढ़कर घट जाती है। लड़ें नहीं। साँस लें और उसे गुज़रते देखें।")+'</p><div class="circ" id="circ"></div><h2 id="ph">'+h("Press start and breathe with the circle","शुरू दबाएँ और घेरे के साथ साँस लें")+'</h2><div id="tm">10:00</div><button id="sb" onclick="startT()">▶ '+h("Start 10-minute timer","10 मिनट का टाइमर शुरू करें")+'</button></div>'+
+'<div class="card"><h2>'+h("While you wait, do one thing","इंतज़ार में एक काम करें")+'</h2><p>💧 '+h("Drink a glass of water","एक गिलास पानी पिएँ")+'</p><p>🚶 '+h("Walk for 5 minutes or change the room","5 मिनट टहलें या कमरा बदलें")+'</p>'+(S.why?'<p>❤️ '+h("Remember your reason: ","अपनी वजह याद करें: ")+'<b>'+esc(S.why)+'</b></p>':'')+'<a class="btn" href="tel:'+ph+'" style="display:block;text-align:center;margin-top:8px">📞 '+h("Call ","कॉल करें ")+esc(nm)+' ('+ph+')</a></div><button class="alt" style="width:100%" onclick="go(\'home\')">'+h("Back to home","होम पर वापस")+'</button>'}
+function startT(){document.getElementById("circ").classList.add("run");document.getElementById("sb").disabled=true;TM=setInterval(tick,1000)}
+function tick(){TL--;var e=600-TL,m=Math.floor(TL/60),sc=TL%60;document.getElementById("tm").textContent=m+":"+String(sc).padStart(2,"0");
+var ph=document.getElementById("ph");if(TL<=0){clearInterval(TM);S.wins++;save();document.getElementById("circ").classList.remove("run");ph.textContent="🎉 "+h("You beat this craving! Well done.","आपने इस तलब को हरा दिया! शाबाश।");return}
+ph.textContent=(e%10)<4?h("Breathe in slowly… 4","धीरे-धीरे साँस अंदर… 4"):h("Breathe out slowly… 6","धीरे-धीरे साँस बाहर… 6")}
+load();render();
+</script></body></html>
